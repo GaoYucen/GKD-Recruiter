@@ -70,8 +70,8 @@ def run_ndd(G, q_matrix, worker_indices, K=50):
 def run_celf(G, q_matrix, a_matrix, task_demands, worker_indices, K=50, m=5):
     """
     CELF (Cost-Effective Lazy Forward): Lazy Greedy Influence Maximization
-    Strategy: Utilize submodularity assumptions (despite the non-submodular environment) 
-    to reduce redundant marginal gain calculations via a priority queue.
+    Strategy: Use lazy marginal gain evaluation via a priority queue
+    to reduce redundant marginal gain calculations.
     """
     print(f"\n[Baseline] Running CELF (Cost-Effective Lazy Forward) ...")
     print(f"⚠️ Warning: CELF is extremely slow. For feasibility, each worker's task candidate pool is trimmed to Top-{m}.")
@@ -114,7 +114,7 @@ def run_celf(G, q_matrix, a_matrix, task_demands, worker_indices, K=50, m=5):
         # If this gain was calculated in the current iteration, it's the true maximum marginal gain
         if iter_calc == len(seed_pairs):
             seed_pairs.append((w, t))
-            current_ets += (-neg_gain) # Proximal accumulation (deviates slightly as it's non-submodular)
+            current_ets += (-neg_gain)
             print(f"      Selected seeds: {len(seed_pairs)}/{K} | Node: {w}, Task: {t}")
         else:
             # Otherwise, it's outdated. Re-calculate marginal gain under current seed set

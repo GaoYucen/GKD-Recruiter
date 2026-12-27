@@ -10,7 +10,7 @@ https://snap.stanford.edu/data/loc-gowalla.html
 https://snap.stanford.edu/data/loc-brightkite.html
 
 Usage:
-    python scripts/download_snap_data.py --dataset gowalla [--raw-dir data/raw/gowalla]
+    python scripts/download_snap_data.py --dataset gowalla [--raw-dir data/raw]
 """
 from __future__ import annotations
 
@@ -42,7 +42,9 @@ def download(url: str, dest: Path) -> None:
     dest.parent.mkdir(parents=True, exist_ok=True)
     print(f"[download] {url}")
     try:
-        urlretrieve(url, dest)
+        partial = dest.with_suffix(dest.suffix + ".part")
+        urlretrieve(url, partial)
+        partial.replace(dest)
     except Exception as exc:  # pragma: no cover - network/IO errors
         print(f"[error] failed to download {url}: {exc}", file=sys.stderr)
         raise
@@ -72,7 +74,7 @@ def main() -> None:
     for key in ("edge", "checkin"):
         url = f"{SNAP_BASE}/{entry[key]}"
         download(url, raw_dir / entry[key])
-    print(f"Done. Point config raw_dir to '{raw_dir}' and run build_snap_benchmark.py.")
+    print(f"Download complete.")
 
 
 if __name__ == "__main__":

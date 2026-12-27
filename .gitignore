@@ -77,3 +77,7 @@ cov_*.pdf
 # Generated result workspaces
 reports/current_eval/archive/
 reports/current_eval/*/checkpoints/
+
+# Locally generated paper checks
+/reports/
+!/paper/*.npz

@@ -198,9 +198,9 @@ def select_tsim_lite(graph: nx.DiGraph, candidates: List[SeedPair], worker_indic
     return selected
 
 
-def run_extended_baseline(name: str, graph: nx.DiGraph, q_workers: np.ndarray, a_workers: np.ndarray, full_q: np.ndarray, full_a: np.ndarray, worker_indices: np.ndarray, budget: int, top_m: int, u_max: int, seed: int, evaluate_fn: Callable[[List[SeedPair]], float] | None = None, celf_limit: int = 600, fast_alpha: float = 0.5, tsim_factor: int = 8) -> SelectionResult:
+def run_extended_baseline(name: str, graph: nx.DiGraph, q_workers: np.ndarray, a_workers: np.ndarray, full_q: np.ndarray, full_a: np.ndarray, worker_indices: np.ndarray, budget: int, top_m: int, u_max: int, seed: int, evaluate_fn: Callable[[List[SeedPair]], float] | None = None, celf_limit: int = 600, fast_alpha: float = 0.5, tsim_factor: int = 8, candidate_pool: List[SeedPair] | None = None) -> SelectionResult:
     start = time.time()
-    candidates = topm_candidates(q_workers, a_workers, worker_indices, top_m)
+    candidates = candidate_pool if candidate_pool is not None else topm_candidates(q_workers, a_workers, worker_indices, top_m)
     params: Dict[str, float | int | str] = {"top_m": int(top_m), "u_max": int(u_max)}
     if name == "Random":
         seeds = select_random(candidates, budget, u_max, seed)

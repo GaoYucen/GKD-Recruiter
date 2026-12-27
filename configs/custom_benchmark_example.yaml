@@ -1,3 +1,4 @@
+# Custom experiment only. Use python reproduce.py for the published curves.
 experiment:
   dataset: gowalla_v3000_seed42
   env_dir: data/experiments/gowalla_v3000_seed42/env_params

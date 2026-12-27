@@ -1,0 +1,7 @@
+# Python 3.12, CPU reproduction environment
+numpy==2.4.0
+networkx==3.6.1
+pandas==3.0.1
+PyYAML==6.0.3
+torch==2.12.1
+matplotlib==3.10.8
